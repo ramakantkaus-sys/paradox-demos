@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — order from chaos</title>
+<meta name="description" content="NEXUS — a cinematic scroll experience: particles align from noise into a globe, a lattice and a nexus of light. Real-time WebGL.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#04060f;color:#eaf0ff;font-family:'Inter',sans-serif;overflow-x:hidden}
+  #c{position:fixed;inset:0;z-index:0}
+  #pre{position:fixed;inset:0;z-index:60;background:#04060f;display:grid;place-items:center;color:#4a5580;letter-spacing:.5em;font-size:11px;text-transform:uppercase;transition:opacity 1s}
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#2a4bff,#35d0ff,#9b6bff);z-index:40;box-shadow:0 0 14px #35d0ff}
+  .stage{position:fixed;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none;text-align:center;padding:0 24px}
+  .chap{position:absolute;opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s;max-width:900px}
+  .chap.on{opacity:1;transform:none}
+  .chap .k{letter-spacing:.5em;font-size:11px;text-transform:uppercase;color:#7fb2ff;margin-bottom:18px}
+  .chap h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,7vw,6rem);line-height:.98;letter-spacing:-.02em}
+  .chap p{color:#a9b6da;font-weight:300;margin-top:16px;font-size:clamp(1rem,2vw,1.15rem)}
+  .grad{background:linear-gradient(90deg,#7fb2ff,#35d0ff,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{pointer-events:auto;display:inline-block;margin-top:30px;border:1px solid #7fb2ff;color:#cfe0ff;padding:15px 40px;border-radius:999px;text-transform:uppercase;letter-spacing:.2em;font-size:12px;transition:.3s;background:rgba(0,0,0,.2)}
+  .btn:hover{background:#7fb2ff;color:#04060f}
+  .cue{position:fixed;bottom:26px;left:0;right:0;text-align:center;z-index:12;color:#5a6390;font-size:11px;letter-spacing:.35em;text-transform:uppercase;transition:opacity .6s}
+  .cue .m{display:inline-block;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(7px)}}
+  .track{position:relative;z-index:5;height:760vh}
+</style>
+</head>
+<body>
+<div id="pre">Aligning the network…</div>
+<div id="bar"></div>
+<canvas id="c"></canvas>
+
+<div class="stage">
+  <div class="chap" data-a="0"><div class="k">The Premise</div><h2>In a world of <span class="grad">noise,</span></h2><p>ten thousand voices, all saying the same thing.</p></div>
+  <div class="chap" data-a="1"><div class="k">Chapter I</div><h2>the right connections <span class="grad">find each other.</span></h2></div>
+  <div class="chap" data-a="2"><div class="k">Chapter II</div><h2>Order emerges <span class="grad">from chaos.</span></h2></div>
+  <div class="chap" data-a="3"><div class="k">Chapter III</div><h2>Momentum <span class="grad">takes over.</span></h2></div>
+  <div class="chap" data-a="4"><div class="k">Chapter IV</div><h2>Until everything <span class="grad">aligns.</span></h2></div>
+  <div class="chap" data-a="5"><div class="k">Your move</div><h2 class="grad" style="font-size:clamp(3rem,12vw,9rem)">NEXUS</h2><a class="btn" href="#" onclick="alert('Demo — your brand becomes the centre.');return false;">Build mine</a></div>
+</div>
+<div class="cue" id="cue"><span class="m">▼</span><br>Scroll to align</div>
+<div class="track"></div>
+
+<script>window.ParadoxChat={name:"Paradox Studio",color:"#7fb2ff",phone:"+917206242521",whatsapp:"917206242521",services:["Cinematic Websites","3D Experiences","Brand Design"]};</script>
+<script src="../../chatbot.js"></script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x04060f,0.026);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,200);
+camera.position.set(0,0,24);
+const group=new THREE.Group(); scene.add(group);
+
+const N=18000;
+function scatter(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const r=7+Math.random()*15,t=Math.random()*6.283,p=Math.acos(2*Math.random()-1);a[i*3]=r*Math.sin(p)*Math.cos(t);a[i*3+1]=r*Math.sin(p)*Math.sin(t);a[i*3+2]=r*Math.cos(p);}return a;}
+function globe(){const a=new Float32Array(N*3),R=6.2;for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963;a[i*3]=Math.cos(th)*r*R;a[i*3+1]=y*R;a[i*3+2]=Math.sin(th)*r*R;}return a;}
+function lattice(){const a=new Float32Array(N*3),side=Math.ceil(Math.cbrt(N)),step=11/(side-1);for(let i=0;i<N;i++){const x=i%side,y=Math.floor(i/side)%side,z=Math.floor(i/(side*side))%side;a[i*3]=-5.5+x*step;a[i*3+1]=-5.5+y*step;a[i*3+2]=-5.5+z*step;}return a;}
+function knot(){const a=new Float32Array(N*3),p=2,q=3,S=2.3;for(let i=0;i<N;i++){const u=Math.random()*6.283;const cr=2+Math.cos(q*u);const off=0.35;a[i*3]=(cr*Math.cos(p*u))*S+(Math.random()-0.5)*off;a[i*3+1]=(cr*Math.sin(p*u))*S+(Math.random()-0.5)*off;a[i*3+2]=(Math.sin(q*u))*S*1.6+(Math.random()-0.5)*off;}return a;}
+function ring(){const a=new Float32Array(N*3),R=6,r=1.2;for(let i=0;i<N;i++){const u=Math.random()*6.283,v=Math.random()*6.283;a[i*3]=(R+r*Math.cos(v))*Math.cos(u);a[i*3+1]=(R+r*Math.cos(v))*Math.sin(u);a[i*3+2]=r*Math.sin(v);}return a;}
+function burst(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const r=13+Math.random()*38,t=Math.random()*6.283,p=Math.acos(2*Math.random()-1);a[i*3]=r*Math.sin(p)*Math.cos(t);a[i*3+1]=r*Math.sin(p)*Math.sin(t);a[i*3+2]=r*Math.cos(p);}return a;}
+const FORMS=[scatter(),globe(),lattice(),knot(),ring(),burst()];
+const CAMZ =[24,20,22,18,20,30];
+const TINT =[0x2a4bff,0x35d0ff,0x7fb2ff,0x9b6bff,0x35ffd0,0xbcd4ff].map(c=>new THREE.Color(c));
+
+const cur=Float32Array.from(FORMS[0]);
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(cur,3));
+const col=new Float32Array(N*3),cc=new THREE.Color();
+for(let i=0;i<N;i++){const h=0.55+Math.random()*0.17;cc.setHSL(h,0.85,0.6+Math.random()*0.22);col[i*3]=cc.r;col[i*3+1]=cc.g;col[i*3+2]=cc.b;}
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+
+function sprite(){const s=64,cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,s,s);return new THREE.CanvasTexture(cv);}
+const mat=new THREE.PointsMaterial({size:0.15,map:sprite(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+group.add(new THREE.Points(geo,mat));
+
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.8,0.7,0.2);
+composer.addPass(bloom);
+
+let sp=0;
+addEventListener('scroll',()=>{const h=document.body.scrollHeight-innerHeight;sp=Math.min(1,Math.max(0,scrollY/h));document.getElementById('bar').style.width=(sp*100)+'%';document.getElementById('cue').style.opacity=sp>0.02?0:1;},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+let px=0,py=0;addEventListener('pointermove',e=>{px=e.clientX/innerWidth-0.5;py=e.clientY/innerHeight-0.5;},{passive:true});
+
+const chaps=[...document.querySelectorAll('.chap')];
+const tintCur=new THREE.Color(TINT[0]);
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+  const acts=FORMS.length-1,f=sp*acts,i=Math.min(acts-1,Math.floor(f)),k=THREE.MathUtils.smoothstep(f-i,0,1);
+  const A=FORMS[i],B=FORMS[i+1],pos=geo.attributes.position.array,ease=1-Math.pow(0.001,dt);
+  for(let j=0;j<N*3;j++){const tgt=A[j]+(B[j]-A[j])*k;pos[j]+=(tgt-pos[j])*ease;}
+  geo.attributes.position.needsUpdate=true;
+  tintCur.lerpColors(TINT[i],TINT[i+1],k);mat.color=tintCur;
+  const camz=CAMZ[i]+(CAMZ[i+1]-CAMZ[i])*k;
+  camera.position.z+=(camz-camera.position.z)*0.05;
+  camera.position.x+=(px*3.4-camera.position.x)*0.04;
+  camera.position.y+=(-py*2.2-camera.position.y)*0.04;
+  camera.lookAt(0,0,0);
+  group.rotation.y+=dt*0.07;group.rotation.x=Math.sin(t*0.12)*0.05;
+  bloom.strength=0.55+Math.sin(sp*Math.PI)*0.55;
+  const active=Math.round(sp*acts);
+  chaps.forEach(c=>c.classList.toggle('on',+c.dataset.a===active));
+  composer.render();
+}
+animate();
+requestAnimationFrame(()=>{const p=document.getElementById('pre');setTimeout(()=>{p.style.opacity=0;setTimeout(()=>p.remove(),1200);},1300);});
+</script>
+</body>
+</html>

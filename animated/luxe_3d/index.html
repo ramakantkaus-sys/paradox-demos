@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBSIDIAN — Bespoke Fine Jewellery</title>
+<meta name="description" content="OBSIDIAN — an interactive 3D fine-jewellery experience. Real-time WebGL, refraction and light.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#d8b567;--cream:#f4eee2}
+  *{margin:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:#050506;color:var(--cream);overflow-x:hidden}
+  h1,h2,h3,.dis{font-family:'Syne',sans-serif;letter-spacing:-.02em}
+  .gold{color:var(--gold)}
+  /* 3D canvas fixed behind everything */
+  #c{position:fixed;inset:0;z-index:0;display:block}
+  #loading{position:fixed;inset:0;z-index:50;background:#050506;display:grid;place-items:center;
+    color:#5a5648;letter-spacing:.4em;font-size:12px;text-transform:uppercase;transition:opacity .8s}
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60}
+  .content{position:relative;z-index:2}
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
+    align-items:center;padding:22px 5vw;mix-blend-mode:difference}
+  nav .logo{font-family:'Syne';font-weight:800;letter-spacing:.2em;font-size:16px}
+  nav .links{display:flex;gap:28px;font-size:13px}
+  @media(max-width:700px){nav .links{display:none}}
+  .hero{height:100vh;display:grid;place-items:center;text-align:center;padding:0 20px}
+  .hero .k{letter-spacing:.55em;font-size:11px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  .hero h1{font-size:clamp(3.2rem,13vw,12rem);line-height:.85;font-weight:800;
+    background:linear-gradient(180deg,#fff, #b9a985);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{margin-top:20px;color:#9a9484;font-weight:300}
+  .hint{position:fixed;bottom:26px;left:0;right:0;text-align:center;z-index:3;color:#6b6656;
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+  .hint .m{display:inline-block;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(7px)}}
+  .panel{min-height:100vh;display:grid;place-items:center;padding:12vh 6vw}
+  .glass{background:rgba(14,13,15,.55);backdrop-filter:blur(14px);border:1px solid rgba(216,181,103,.18);
+    border-radius:22px;padding:clamp(28px,5vw,60px);max-width:620px}
+  .rv{opacity:0;transform:translateY(46px);transition:.9s}.rv.in{opacity:1;transform:none}
+  .big{font-size:clamp(2rem,6vw,4rem);line-height:1.05;font-weight:700}
+  .btn{display:inline-block;margin-top:26px;border:1px solid var(--gold);color:var(--gold);
+    padding:15px 38px;border-radius:999px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;transition:.3s}
+  .btn:hover{background:var(--gold);color:#050506}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px;margin-top:30px}
+  .feat div b{font-family:'Syne';color:var(--gold);font-size:2rem;display:block}
+  footer{position:relative;z-index:2;text-align:center;padding:40px;color:#5a5648;font-size:13px;
+    background:linear-gradient(180deg,transparent,#050506 40%)}
+</style>
+</head>
+<body>
+<div id="loading">Rendering experience…</div>
+<div id="bar"></div>
+<canvas id="c"></canvas>
+
+<nav>
+  <div class="logo">OBSIDIAN</div>
+  <div class="links"><a href="#collection">Collection</a><a href="#craft">Craft</a><a href="#visit">Visit</a></div>
+</nav>
+
+<div class="content">
+  <section class="hero">
+    <div>
+      <div class="k">Bespoke Fine Jewellery · Est. 1974</div>
+      <h1>OBSIDIAN</h1>
+      <p class="sub">Light, cut into something eternal.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="collection">
+    <div class="glass rv">
+      <div class="k gold" style="letter-spacing:.4em;font-size:11px;text-transform:uppercase">The Collection</div>
+      <h2 class="big" style="margin:12px 0">Each stone, a universe.</h2>
+      <p style="color:#a49e8e;font-weight:300">Move your cursor — watch the light travel through the facets in real time. Every OBSIDIAN piece is cut to catch light exactly like this.</p>
+      <div class="feat">
+        <div><b>58</b><span style="color:#7a7565;font-size:13px">facets, hand-cut</span></div>
+        <div><b>D–F</b><span style="color:#7a7565;font-size:13px">colour grade</span></div>
+        <div><b>IGI</b><span style="color:#7a7565;font-size:13px">certified</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="craft">
+    <div class="glass rv">
+      <div class="k gold" style="letter-spacing:.4em;font-size:11px;text-transform:uppercase">The Craft</div>
+      <h2 class="big" style="margin:12px 0">Forty artisans.<br>One obsession.</h2>
+      <p style="color:#a49e8e;font-weight:300">From wax model to final polish, every piece passes through master hands and forty checkpoints before it earns the OBSIDIAN mark.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="visit">
+    <div class="glass rv" style="text-align:center">
+      <h2 class="big">Book a private viewing.</h2>
+      <p style="color:#a49e8e;font-weight:300;margin-top:12px">By appointment · Mumbai flagship atelier</p>
+      <a class="btn" href="#" onclick="alert('Demo — opens booking / WhatsApp on the live site.');return false;">Request Appointment</a>
+    </div>
+  </section>
+  <footer>OBSIDIAN · Bespoke Fine Jewellery · Real-time WebGL &nbsp;·&nbsp; Built by Paradox Studio</footer>
+</div>
+
+<script>window.ParadoxChat={name:"OBSIDIAN",color:"#d8b567",phone:"+917206242521",whatsapp:"917206242521",services:["Bespoke Design","Diamonds","Bridal","Private Viewing"]};</script>
+<script src="../../chatbot.js"></script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 0, 6);
+
+// studio environment for reflections/refraction
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// the gem — refractive crystal
+const geo = new THREE.IcosahedronGeometry(1.5, 0);       // faceted
+const mat = new THREE.MeshPhysicalMaterial({
+  color: 0xffffff, metalness: 0, roughness: 0.02,
+  transmission: 1, thickness: 2.2, ior: 2.3,
+  iridescence: 1, iridescenceIOR: 1.6, clearcoat: 1, clearcoatRoughness: 0,
+  attenuationColor: new THREE.Color(0xffe9b0), attenuationDistance: 3,
+  envMapIntensity: 1.4
+});
+const gem = new THREE.Mesh(geo, mat);
+scene.add(gem);
+
+// warm rim lights for sparkle
+const l1 = new THREE.PointLight(0xffd27a, 60, 30); l1.position.set(5,5,5); scene.add(l1);
+const l2 = new THREE.PointLight(0x88bbff, 30, 30); l2.position.set(-6,-3,4); scene.add(l2);
+scene.add(new THREE.AmbientLight(0x404040, 1.2));
+
+// drifting gold particles
+const N = 380, pos = new Float32Array(N*3);
+for(let i=0;i<N*3;i++) pos[i] = (Math.random()-0.5)*22;
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos,3));
+const particles = new THREE.Points(pg, new THREE.PointsMaterial({ color:0xd8b567, size:0.03, transparent:true, opacity:0.7 }));
+scene.add(particles);
+
+// bloom
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.6, 0.85);
+composer.addPass(bloom);
+
+// interaction
+let mx=0, my=0, tx=0, ty=0, scrollP=0;
+addEventListener('pointermove', e=>{ tx=(e.clientX/innerWidth-0.5); ty=(e.clientY/innerHeight-0.5); }, {passive:true});
+addEventListener('scroll', ()=>{ const h=document.body.scrollHeight-innerHeight; scrollP=scrollY/h;
+  document.getElementById('bar').style.width=(scrollP*100)+'%'; }, {passive:true});
+addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  mx += (tx-mx)*0.05; my += (ty-my)*0.05;
+  gem.rotation.y = t*0.35 + mx*1.2;
+  gem.rotation.x = Math.sin(t*0.4)*0.15 + my*0.8;
+  gem.scale.setScalar(1 + scrollP*0.3);
+  // camera dolly + orbit tint by scroll
+  camera.position.z = 6 - scrollP*1.6;
+  camera.position.x = mx*0.8;
+  camera.position.y = -my*0.6;
+  camera.lookAt(0,0,0);
+  l1.position.x = Math.sin(t*0.6)*5; l1.position.y = Math.cos(t*0.5)*5;
+  particles.rotation.y = t*0.02;
+  bloom.strength = 0.5 + scrollP*0.5;
+  composer.render();
+}
+animate();
+
+// hide loader once first frame is ready
+requestAnimationFrame(()=>{ const l=document.getElementById('loading'); l.style.opacity=0; setTimeout(()=>l.remove(),800); });
+
+// reveal panels
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');} }),{threshold:.25});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

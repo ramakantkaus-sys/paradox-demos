@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Modern Indian Kitchen</title>
+<meta name="description" content="NOVA is a modern Indian kitchen — an immersive dining experience in Mumbai. Scroll to step inside.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c9a24b}
+  *{margin:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#0b0b0d;color:#ece7df;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+  .gold{color:var(--gold)}
+  /* scroll progress */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:100}
+  /* immersive hero */
+  .stage{height:260vh;position:relative}
+  .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+  .bgimg{position:absolute;inset:0;background:
+      radial-gradient(120% 120% at 50% 40%, rgba(201,162,75,.18), transparent 55%),
+      linear-gradient(180deg,#141013 0%,#0b0b0d 100%);
+    will-change:transform,filter}
+  .bgimg::after{content:"";position:absolute;inset:0;
+    background:url("https://placehold.co/1600x900/1a1512/c9a24b?text=+") center/cover;opacity:.25;mix-blend-mode:overlay}
+  .heroText{position:relative;text-align:center;z-index:2;will-change:transform,opacity;padding:0 20px}
+  .heroText .k{letter-spacing:.5em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  .heroText h1{font-size:clamp(3rem,11vw,9rem);line-height:.95;font-weight:700}
+  .enter{position:absolute;bottom:12%;left:0;right:0;text-align:center;z-index:2;
+    color:#b9b2a6;font-size:13px;letter-spacing:.3em;text-transform:uppercase;will-change:opacity}
+  .enter .m{display:inline-block;animation:bob 2s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .inside{position:absolute;inset:0;display:grid;place-items:center;z-index:1;opacity:0;will-change:opacity}
+  .inside p{max-width:620px;text-align:center;font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.3;color:#efe8dc;padding:0 24px}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+  /* parallax */
+  .plx{will-change:transform}
+  .line{height:1px;width:70px;background:var(--gold);margin:18px auto}
+  .card{background:#141013;border:1px solid #241e18;border-radius:14px;overflow:hidden}
+  .card img{width:100%;height:220px;object-fit:cover;filter:grayscale(.2)}
+  .btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:14px 34px;
+    border-radius:999px;letter-spacing:.15em;text-transform:uppercase;font-size:12px;transition:.3s}
+  .btn:hover{background:var(--gold);color:#0b0b0d}
+  .stat b{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);display:block;line-height:1}
+  .marq{white-space:nowrap;overflow:hidden;border-block:1px solid #241e18;padding:22px 0}
+  .marq span{display:inline-block;padding-right:60px;font-family:'Cormorant Garamond',serif;font-size:2rem;color:#3a332b}
+  .marq .t{animation:scroll 22s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- IMMERSIVE HERO: scroll to "step inside" -->
+<section class="stage">
+  <div class="sticky">
+    <div class="bgimg" id="bg"></div>
+    <div class="heroText" id="hero">
+      <div class="k">Mumbai · Modern Indian Kitchen</div>
+      <h1>NOVA</h1>
+    </div>
+    <div class="inside" id="inside">
+      <p>Step past the doors, into candlelight, copper and the aroma of spice. <span class="gold">This is dining, reimagined.</span></p>
+    </div>
+    <div class="enter" id="enter"><span class="m">▼</span><br>Scroll to step inside</div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="max-w-4xl mx-auto px-6 py-28 text-center">
+  <div class="rv"><div class="k gold" style="letter-spacing:.4em;font-size:12px;text-transform:uppercase">Est. 2019</div>
+  <div class="line"></div>
+  <h2 class="serif" style="font-size:clamp(2rem,5vw,3.4rem);line-height:1.2">A seven-course journey through modern Indian flavour — plated like art, served like family.</h2></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq"><div class="t" style="display:inline-block">
+  <span>Tasting Menu ✦ Wine Pairing ✦ Private Dining ✦ Live Kitchen ✦ Seasonal ✦</span>
+  <span>Tasting Menu ✦ Wine Pairing ✦ Private Dining ✦ Live Kitchen ✦ Seasonal ✦</span>
+</div></div>
+
+<!-- SIGNATURES -->
+<section class="max-w-6xl mx-auto px-6 py-28">
+  <div class="text-center mb-16 rv"><h2 class="serif" style="font-size:clamp(2rem,5vw,3rem)">Signature plates</h2><div class="line"></div></div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card rv d1"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Amuse" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Smoked Tomato Amuse</h3><p class="text-sm text-stone-400 font-light">Basil air, aged balsamic pearls.</p></div></div>
+    <div class="card rv d2"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Main" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Coastal Lobster Curry</h3><p class="text-sm text-stone-400 font-light">Coconut, curry leaf, heirloom rice.</p></div></div>
+    <div class="card rv d3"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Dessert" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Gold Leaf Kulfi</h3><p class="text-sm text-stone-400 font-light">Saffron, pistachio, 24k gold.</p></div></div>
+  </div>
+</section>
+
+<!-- THE CHEF (parallax split) -->
+<section class="max-w-6xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-16 items-center">
+  <div class="rv" style="overflow:hidden;border-radius:16px">
+    <img class="plx" data-speed="0.12" src="https://placehold.co/620x720/1a1512/c9a24b?text=The+Chef" alt="" style="width:100%;border-radius:16px">
+  </div>
+  <div class="rv d1">
+    <div class="k gold" style="letter-spacing:.4em;font-size:12px;text-transform:uppercase">The Chef</div>
+    <h2 class="serif" style="font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:14px 0">Two decades. One obsession.</h2>
+    <p class="text-stone-400 font-light mb-4">Chef Aryan Kapoor brings Michelin-trained precision to every plate, marrying classical technique with the soul of Indian home cooking.</p>
+    <p class="text-stone-400 font-light">Each menu is designed around the season's finest ingredients — so no two visits are ever quite the same.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="max-w-5xl mx-auto px-6 py-20 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+  <div class="stat rv"><b data-count="7">0</b><span class="text-xs tracking-widest text-stone-500 uppercase">Courses</span></div>
+  <div class="stat rv d1"><b data-count="40">0</b><span class="text-xs tracking-widest text-stone-500 uppercase">Seats only</span></div>
+  <div class="stat rv d2"><b data-count="4.9">0</b><span class="text-xs tracking-widest text-stone-500 uppercase">Google rating</span></div>
+  <div class="stat rv d3"><b data-count="12">0</b><span class="text-xs tracking-widest text-stone-500 uppercase">Awards</span></div>
+</section>
+
+<!-- RESERVE -->
+<section class="text-center py-32 px-6" style="background:radial-gradient(90% 90% at 50% 0%, rgba(201,162,75,.08), transparent)">
+  <div class="rv"><h2 class="serif" style="font-size:clamp(2.4rem,7vw,5rem);line-height:1">Reserve your table</h2>
+  <p class="text-stone-400 font-light mt-4 mb-9">Seating is limited to forty each evening. We recommend booking ahead.</p>
+  <a href="#" class="btn" onclick="alert('Demo — this opens your live booking / WhatsApp.');return false;">Request Reservation</a></div>
+</section>
+
+<footer class="text-center py-10 border-t border-stone-900 text-stone-500 text-sm">
+  NOVA · Modern Indian Kitchen · Mumbai &nbsp;·&nbsp; Built by Paradox Studio
+</footer>
+
+<script>window.ParadoxChat={name:"NOVA Kitchen",color:"#c9a24b",phone:"+917206242521",whatsapp:"917206242521",services:["Tasting Menu","Wine Pairing","Private Dining","Reservations"]};</script>
+<script src="../../chatbot.js"></script>
+<script>
+// scroll progress
+const bar=document.getElementById('bar');
+// immersive hero refs
+const stage=document.querySelector('.stage'), bg=document.getElementById('bg'),
+  hero=document.getElementById('hero'), inside=document.getElementById('inside'), enter=document.getElementById('enter');
+const plx=[...document.querySelectorAll('.plx')];
+
+function onScroll(){
+  const y=window.scrollY, h=document.body.scrollHeight-innerHeight;
+  bar.style.width=(y/h*100)+'%';
+  // hero progress over the tall stage
+  const range=stage.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,y/range));
+  bg.style.transform=`scale(${1+p*0.8})`;
+  bg.style.filter=`brightness(${1-p*0.45})`;
+  hero.style.transform=`scale(${1+p*0.9}) translateY(${p*-40}px)`;
+  hero.style.opacity=String(Math.max(0,1-p*1.8));
+  inside.style.opacity=String(Math.max(0,(p-0.45)*2.4));
+  enter.style.opacity=String(Math.max(0,1-p*3));
+  // parallax
+  plx.forEach(el=>{const r=el.getBoundingClientRect();const off=(r.top+r.height/2-innerHeight/2);
+    el.style.transform=`translateY(${off*-(+el.dataset.speed)}px) scale(1.12)`;});
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true}); onScroll();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// count-up
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; const el=e.target, to=+el.dataset.count, dec=to%1!==0; let n=0;
+  const step=to/40; const t=setInterval(()=>{n+=step; if(n>=to){n=to;clearInterval(t);} el.textContent=dec?n.toFixed(1):Math.floor(n);},22);
+  cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paradox Studio — Websites that win customers</title>
+<meta name="description" content="Paradox Studio builds fast, beautiful, AI-powered websites for local businesses — from ₹7,999. Cinematic 3D experiences, multi-page sites and single-page designs.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',sans-serif}h1,h2,h3,.head{font-family:'Poppins',sans-serif}
+  .mini{width:200%;height:420px;border:0;pointer-events:none;transform:scale(.5);transform-origin:top left}
+  .thumb{overflow:hidden;height:210px;border-radius:.9rem .9rem 0 0;background:#0b1220;position:relative}
+  .thumb::after{content:"";position:absolute;inset:0}
+  .rv{opacity:0;transform:translateY(28px);transition:.7s}.rv.in{opacity:1;transform:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 14s ease-in-out infinite}
+  @keyframes float{50%{transform:translate(30px,-30px) scale(1.15)}}
+  .tabbtn{transition:.2s}.tabbtn.active{background:#fff;color:#0f172a}
+  .card:hover .badge{transform:translateY(0);opacity:1}
+  .price:hover{transform:translateY(-6px)}
+  .price{transition:.3s}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-white/5">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 py-3.5">
+    <div class="flex items-center gap-2"><span class="text-xl">🎯</span><span class="head font-extrabold">Paradox Studio</span></div>
+    <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+      <a href="#cinematic" class="hover:text-white">Showcase</a>
+      <a href="#industries" class="hover:text-white">By industry</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+      <a href="#care" class="hover:text-white">Care plans</a>
+    </div>
+    <a href="#pricing" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-full">Get pricing</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="blob" style="width:380px;height:380px;background:#0ea5e9;top:-60px;left:10%"></div>
+  <div class="blob" style="width:420px;height:420px;background:#8b5cf6;top:40px;right:5%;animation-delay:-5s"></div>
+  <div class="blob" style="width:300px;height:300px;background:#14b8a6;bottom:-80px;left:40%;animation-delay:-9s"></div>
+  <div class="relative max-w-5xl mx-auto text-center px-5 py-28">
+    <span class="inline-block bg-white/10 border border-white/10 text-teal-300 px-4 py-1.5 rounded-full text-sm mb-6">AI-powered websites for local businesses</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.05] mb-6">Websites that don't just sit there —<br><span class="bg-gradient-to-r from-teal-300 to-indigo-300 bg-clip-text text-transparent">they win you customers.</span></h1>
+    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-9">From a clean single-page site to a cinematic 3D experience — every build is mobile-first, SEO-ready and comes with a built-in AI chatbot. Live in days, not months.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="#cinematic" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-7 py-3.5 rounded-full">See the work ↓</a>
+      <a href="#pricing" class="border border-white/20 hover:bg-white/10 px-7 py-3.5 rounded-full font-semibold">View pricing</a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-10 mt-14 text-center">
+      <div><div class="text-3xl font-extrabold text-teal-300">4</div><div class="text-sm text-slate-400">build tiers</div></div>
+      <div><div class="text-3xl font-extrabold text-teal-300">AI</div><div class="text-sm text-slate-400">chatbot on every site</div></div>
+      <div><div class="text-3xl font-extrabold text-teal-300">₹499</div><div class="text-sm text-slate-400">/mo care plans</div></div>
+      <div><div class="text-3xl font-extrabold text-teal-300">3–7</div><div class="text-sm text-slate-400">days to launch</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<section class="border-y border-white/5 bg-white/[.02]">
+  <div class="max-w-7xl mx-auto px-5 py-6 grid grid-cols-2 md:grid-cols-5 gap-4 text-center text-sm text-slate-300">
+    <div>🤖 AI chatbot</div><div>📱 Mobile-first</div><div>🔍 SEO-ready</div><div>💬 WhatsApp booking</div><div>⚡ Blazing fast</div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-5 py-16 space-y-24">
+
+  <!-- CINEMATIC -->
+  <section id="cinematic">
+    <div class="mb-8 rv"><span class="text-amber-400 text-sm font-semibold">🎬 Cinematic & 3D — the flagship tier</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">Experiences that make people say “wow”.</h2>
+      <p class="text-slate-400 mt-2 max-w-2xl">Real-time WebGL and scroll-driven stories. These aren't websites — they're the reason a customer remembers you.</p></div>
+    <div id="cine" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- INDUSTRIES (curated, tabbed) -->
+  <section id="industries">
+    <div class="mb-6 rv"><span class="text-teal-400 text-sm font-semibold">By industry</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">Hand-picked designs for your business.</h2>
+      <p class="text-slate-400 mt-2 max-w-2xl">The two strongest looks per industry — pick one, we personalise it with your name, photos and details.</p></div>
+    <div id="tabs" class="flex flex-wrap gap-2 mb-7"></div>
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="text-center mb-10 rv"><span class="text-teal-400 text-sm font-semibold">Pricing</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">One-time build. Yours forever.</h2>
+      <p class="text-slate-400 mt-2">Transparent pricing. No hidden fees. Every tier includes the AI chatbot, mobile design and SEO basics.</p></div>
+    <div id="tiers" class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"></div>
+    <p class="text-center text-slate-500 text-sm mt-6">Prices in ₹ · one-time · 50% advance to start · GST extra where applicable.</p>
+  </section>
+
+  <!-- CARE PLANS -->
+  <section id="care">
+    <div class="text-center mb-10 rv"><span class="text-indigo-300 text-sm font-semibold">Monthly care plans</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">We keep it live, fresh and working.</h2>
+      <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Hosting, security, your AI chatbot and regular updates — so your site keeps earning long after launch.</p></div>
+    <div id="plans" class="grid md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="text-center rv">
+    <div class="bg-gradient-to-br from-teal-500/20 to-indigo-500/20 border border-white/10 rounded-3xl px-6 py-16">
+      <h2 class="text-3xl md:text-4xl font-bold">Ready to see yours?</h2>
+      <p class="text-slate-300 mt-3">Pick a design above and we'll send you a personalised demo — free, within 24 hours.</p>
+      <a href="https://wa.me/917206242521" class="inline-block mt-7 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-8 py-4 rounded-full">💬 Chat with us on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/5 text-center py-10 text-slate-500 text-sm">
+  🎯 Paradox Studio · AI-powered websites for local businesses · Personalised per client.
+</footer>
+
+<script>
+/* ---------- curated data ---------- */
+const CINEMATIC = [
+  ["animated/origin_story/index.html","ORIGIN","Story · dust to a galaxy of light","#c9a24b"],
+  ["animated/bloom_story/index.html","BLOOM","Story · seed to full bloom","#7bd88f"],
+  ["animated/nexus_story/index.html","NEXUS","Story · order from chaos","#7fb2ff"],
+  ["animated/luxe_3d/index.html","OBSIDIAN","Real-time 3D · refraction","#d8b567"],
+  ["animated/react_3d/index.html","OBSIDIAN · React","React + Three.js 3D","#8b5cf6"],
+  ["multipage/dental_premium/index.html","Multi-page site","Home · Services · About · Contact","#0d9488"],
+];
+const INDUSTRIES = {
+  "🦷 Dental":    [["dental/style1_modern_clean.html","Modern Clean"],["dental/style3_bold_premium.html","Bold Premium"]],
+  "🏃 Physio":     [["physiotherapy/style1_active_clean.html","Active Clean"],["physiotherapy/style3_sports_performance.html","Sports Performance"]],
+  "👁️ Eye Care":  [["eye/style1_clarity_blue.html","Clarity"],["eye/style2_premium_vision.html","Premium Vision"]],
+  "✨ Skin/Derma": [["dermatology/style2_luxe_skin.html","Luxe Skin"],["dermatology/style1_clean_aesthetic.html","Clean Aesthetic"]],
+  "💇 Beauty":     [["beauty/style1_elegant_salon.html","Elegant Salon"],["beauty/style3_glam_studio.html","Glam Studio"]],
+  "🍽️ Food":       [["food/style3_fine_dining.html","Fine Dining"],["food/style1_modern_restaurant.html","Modern Restaurant"]],
+  "💼 Professional":[["professional/style2_law_firm.html","Law Firm"],["professional/style1_corporate_ca.html","Corporate"]],
+  "🛍️ Retail":     [["retail/style3_jewellery.html","Fine Jewellery"],["retail/style4_fashion_boutique.html","Fashion Boutique"]],
+};
+const TIERS = [
+  {name:"Starter", price:"₹7,999", tag:"Single-page", popular:false, color:"#38bdf8",
+   points:["1 beautiful single page","AI chatbot + WhatsApp","Mobile-first & SEO basics","Google Maps + contact form"],
+   sample:"dental/style1_modern_clean.html"},
+  {name:"Professional", price:"₹19,999", tag:"Multi-page", popular:true, color:"#14b8a6",
+   points:["Home · Services · About · Contact","Everything in Starter","Gallery + testimonials","Enquiry forms + analytics"],
+   sample:"multipage/dental_premium/index.html"},
+  {name:"Interactive 3D", price:"₹49,999", tag:"Real-time WebGL", popular:false, color:"#a78bfa",
+   points:["Live 3D hero (Three.js)","Scroll & mouse interaction","Premium brand feel","Everything in Professional"],
+   sample:"animated/luxe_3d/index.html"},
+  {name:"Cinematic Story", price:"₹99,999+", tag:"The flagship", popular:false, color:"#f59e0b",
+   points:["Scroll-driven 3D story","Custom to your brand","The ‘wow’ that closes deals","Everything included"],
+   sample:"animated/origin_story/index.html"},
+];
+const PLANS = [
+  {name:"Basic", price:"₹499", per:"/mo", color:"#38bdf8",
+   points:["Hosting + SSL + CDN","AI chatbot kept running","1 content edit / month","Uptime monitoring"]},
+  {name:"Growth", price:"₹999", per:"/mo", popular:true, color:"#14b8a6",
+   points:["Everything in Basic","Up to 4 edits / month","Domain renewal managed","SEO tune-ups + monthly report"]},
+  {name:"Pro", price:"₹1,999", per:"/mo", color:"#a78bfa",
+   points:["Everything in Growth","Priority support","Google Business + reviews","New sections on request"]},
+];
+
+/* ---------- render helpers ---------- */
+function demoCard(file,name,sub,color){
+  return `<a href="${file}" target="_blank" class="card group bg-slate-900 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 hover:-translate-y-1 transition block relative">
+    <div class="thumb"><iframe class="mini" src="${file}" loading="lazy" scrolling="no"></iframe>
+      <span class="badge absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full text-slate-950 opacity-0 translate-y-1 transition" style="background:${color}">Open live →</span>
+    </div>
+    <div class="p-4"><div class="font-semibold">${name}</div><div class="text-slate-400 text-sm">${sub}</div></div>
+  </a>`;
+}
+document.getElementById('cine').innerHTML = CINEMATIC.map(c=>demoCard(...c)).join('');
+
+// industry tabs
+const tabsEl=document.getElementById('tabs'), gridEl=document.getElementById('grid');
+const keys=Object.keys(INDUSTRIES);
+function renderGrid(key){
+  gridEl.innerHTML = INDUSTRIES[key].map(([f,n])=>demoCard(f,n,key.replace(/^\S+\s/,''),"#14b8a6")).join('');
+  [...tabsEl.children].forEach(b=>b.classList.toggle('active',b.dataset.k===key));
+}
+keys.forEach((k,i)=>{const b=document.createElement('button');b.className='tabbtn bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-full text-sm';b.textContent=k;b.dataset.k=k;b.onclick=()=>renderGrid(k);tabsEl.appendChild(b);});
+renderGrid(keys[0]);
+
+// pricing tiers
+document.getElementById('tiers').innerHTML = TIERS.map(t=>`
+  <div class="price relative bg-slate-900 rounded-2xl border ${t.popular?'border-teal-400':'border-white/10'} p-6 flex flex-col">
+    ${t.popular?'<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</span>':''}
+    <div class="text-sm font-semibold" style="color:${t.color}">${t.tag}</div>
+    <div class="head text-xl font-bold mt-1">${t.name}</div>
+    <div class="text-3xl font-extrabold mt-3">${t.price}</div>
+    <div class="text-slate-500 text-xs mb-4">one-time build</div>
+    <ul class="space-y-2 text-sm text-slate-300 flex-1">
+      ${t.points.map(p=>`<li class="flex gap-2"><span style="color:${t.color}">✓</span>${p}</li>`).join('')}
+    </ul>
+    <a href="${t.sample}" target="_blank" class="mt-6 text-center rounded-full py-2.5 font-semibold text-sm ${t.popular?'bg-teal-500 hover:bg-teal-400 text-slate-950':'border border-white/20 hover:bg-white/10'}">See a sample →</a>
+  </div>`).join('');
+
+// care plans
+document.getElementById('plans').innerHTML = PLANS.map(p=>`
+  <div class="price relative bg-slate-900 rounded-2xl border ${p.popular?'border-teal-400':'border-white/10'} p-6 flex flex-col">
+    ${p.popular?'<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full">BEST VALUE</span>':''}
+    <div class="head text-lg font-bold" style="color:${p.color}">${p.name}</div>
+    <div class="mt-2"><span class="text-3xl font-extrabold">${p.price}</span><span class="text-slate-400 text-sm">${p.per}</span></div>
+    <ul class="space-y-2 text-sm text-slate-300 mt-5 flex-1">
+      ${p.points.map(x=>`<li class="flex gap-2"><span style="color:${p.color}">✓</span>${x}</li>`).join('')}
+    </ul>
+    <a href="https://wa.me/917206242521" class="mt-6 text-center rounded-full py-2.5 font-semibold text-sm ${p.popular?'bg-teal-500 hover:bg-teal-400 text-slate-950':'border border-white/20 hover:bg-white/10'}">Choose ${p.name}</a>
+  </div>`).join('');
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

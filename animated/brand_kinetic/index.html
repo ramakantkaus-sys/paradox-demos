@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM — Fine Jewellery</title>
+<meta name="description" content="AURUM — handcrafted fine jewellery. A kinetic, animated brand experience.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#cba85b;--cream:#f3ecdf}
+  *{margin:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#0a0a0a;color:var(--cream);overflow-x:hidden}
+  h1,h2,h3,.dis{font-family:'Syne',sans-serif;letter-spacing:-.02em}
+  .gold{color:var(--gold)}
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:200}
+  /* cursor glow */
+  #glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(203,168,91,.16),transparent 60%);transform:translate(-50%,-50%);transition:opacity .4s;left:50%;top:30%}
+  @media(hover:none){#glow{display:none}}
+  section{position:relative;z-index:1}
+  /* hero */
+  .hero{height:100vh;display:grid;place-items:center;text-align:center;padding:0 20px}
+  .hero .k{letter-spacing:.55em;font-size:11px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .hero h1{font-size:clamp(4rem,20vw,18rem);line-height:.82;font-weight:800}
+  .hero h1 span{display:inline-block;transform:translateY(120%);opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 span:nth-child(2){animation-delay:.08s}.hero h1 span:nth-child(3){animation-delay:.16s}
+  .hero h1 span:nth-child(4){animation-delay:.24s}.hero h1 span:nth-child(5){animation-delay:.32s}
+  @keyframes rise{to{transform:none;opacity:1}}
+  .sub{margin-top:22px;color:#9a948a;font-weight:300;opacity:0;animation:fade 1s .6s forwards}
+  @keyframes fade{to{opacity:1}}
+  .rv{opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1s ease}
+  .rv.in{opacity:1;transform:none}
+  .big{font-size:clamp(2rem,6vw,4.5rem);line-height:1.05;font-weight:700}
+  /* pinned horizontal collection */
+  .pin{height:400vh}
+  .pinwrap{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  .track{display:flex;gap:40px;padding:0 8vw;will-change:transform}
+  .panel{flex:0 0 auto;width:min(70vw,520px)}
+  .panel .img{height:62vh;border-radius:18px;background-size:cover;background-position:center;
+    border:1px solid #221d15;position:relative;overflow:hidden}
+  .panel h3{font-size:1.8rem;margin-top:18px}
+  .panel p{color:#8f897e;font-weight:300;font-size:.95rem}
+  .marq{white-space:nowrap;overflow:hidden;border-block:1px solid #1c1a16;padding:26px 0}
+  .marq .t{display:inline-block;animation:sc 20s linear infinite}
+  .marq span{padding-right:70px;font-family:'Syne',sans-serif;font-size:2.2rem;color:#26231d;font-weight:700}
+  @keyframes sc{to{transform:translateX(-50%)}}
+  .btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:16px 40px;border-radius:999px;
+    text-transform:uppercase;letter-spacing:.18em;font-size:12px;transition:.3s}
+  .btn:hover{background:var(--gold);color:#0a0a0a}
+  .plx{will-change:transform}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="glow"></div>
+
+<section class="hero">
+  <div>
+    <div class="k">Handcrafted since 1974 · India</div>
+    <h1><span>A</span><span>U</span><span>R</span><span>U</span><span>M</span></h1>
+    <p class="sub">Fine jewellery, made to be remembered.</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 py-32 text-center">
+  <h2 class="big rv">Every piece begins as a spark of light — <span class="gold">and ends as an heirloom.</span></h2>
+</section>
+
+<!-- PINNED HORIZONTAL COLLECTION -->
+<section class="pin" id="pin">
+  <div class="pinwrap">
+    <div class="track" id="track">
+      <div class="panel"><div class="k gold" style="letter-spacing:.4em;font-size:11px;text-transform:uppercase">The Collection</div><h2 class="big" style="margin-top:8px">Timeless<br>by design.</h2><p class="mt-4" style="color:#8f897e;max-width:280px;font-weight:300">Scroll to explore the signature line — each piece certified, hallmarked and one of a kind.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Bridal')"></div><h3 class="dis">The Bridal Set</h3><p>22k gold, uncut diamonds.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Solitaire')"></div><h3 class="dis">Solitaire Ring</h3><p>IGI-certified, brilliant cut.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Necklace')"></div><h3 class="dis">Aurora Necklace</h3><p>Hand-set emeralds &amp; pearl.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Earrings')"></div><h3 class="dis">Heritage Jhumkas</h3><p>Temple craft, modern soul.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq"><div class="t">
+  <span>BIS Hallmarked ✦ IGI Certified ✦ Bespoke Design ✦ Lifetime Care ✦</span>
+  <span>BIS Hallmarked ✦ IGI Certified ✦ Bespoke Design ✦ Lifetime Care ✦</span>
+</div></div>
+
+<!-- CRAFT (parallax) -->
+<section class="max-w-6xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-center">
+  <div class="rv">
+    <div class="k gold" style="letter-spacing:.4em;font-size:11px;text-transform:uppercase">The Craft</div>
+    <h2 class="big" style="margin:14px 0">Forty artisans.<br>One standard: perfect.</h2>
+    <p style="color:#8f897e;font-weight:300">From wax to setting, every AURUM piece passes through the hands of master craftsmen — and forty checkpoints — before it reaches you.</p>
+  </div>
+  <div class="rv" style="overflow:hidden;border-radius:18px">
+    <img class="plx" data-speed="0.1" src="https://placehold.co/620x760/141210/cba85b?text=Craftsmanship" style="width:100%;border-radius:18px">
+  </div>
+</section>
+
+<section class="text-center py-40 px-6" style="background:radial-gradient(80% 80% at 50% 20%,rgba(203,168,91,.08),transparent)">
+  <h2 class="big rv" style="font-size:clamp(2.6rem,8vw,6rem)">Book a private<br>viewing.</h2>
+  <div class="rv" style="margin-top:28px"><a class="btn" href="#" onclick="alert('Demo — opens your booking / WhatsApp on the live site.');return false;">Request Appointment</a></div>
+</section>
+
+<footer class="text-center py-10 border-t border-neutral-900 text-neutral-500 text-sm">
+  AURUM · Fine Jewellery · India &nbsp;·&nbsp; Built by Paradox Studio
+</footer>
+
+<script>window.ParadoxChat={name:"AURUM Jewellery",color:"#cba85b",phone:"+917206242521",whatsapp:"917206242521",services:["Bridal Jewellery","Bespoke Design","Diamonds","Private Viewing"]};</script>
+<script src="../../chatbot.js"></script>
+<script>
+const bar=document.getElementById('bar'), glow=document.getElementById('glow');
+const pin=document.getElementById('pin'), track=document.getElementById('track');
+const plx=[...document.querySelectorAll('.plx')];
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+
+function onScroll(){
+  const y=scrollY, h=document.body.scrollHeight-innerHeight;
+  bar.style.width=(y/h*100)+'%';
+  // pinned horizontal scrub
+  const top=pin.offsetTop, range=pin.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,(y-top)/range));
+  const dist=track.scrollWidth-innerWidth;
+  track.style.transform=`translateX(${-p*dist}px)`;
+  plx.forEach(el=>{const r=el.getBoundingClientRect();const off=(r.top+r.height/2-innerHeight/2);
+    el.style.transform=`translateY(${off*-(+el.dataset.speed)}px) scale(1.12)`;});
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true}); onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
