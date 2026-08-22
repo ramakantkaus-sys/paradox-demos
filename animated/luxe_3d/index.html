@@ -46,6 +46,7 @@
 </style>
     <link rel="canonical" href="https://demos.theparadox.online/animated/luxe_3d/index.html">
     <meta name="robots" content="noindex, nofollow">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"OBSIDIAN","url":"https://demos.theparadox.online/animated/luxe_3d/index.html","telephone":"+917206242521","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bespoke Design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Diamonds"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bridal"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Private Viewing"}}]},"disambiguatingDescription":"Illustrative demo build by Paradox Studio. Not a real business listing."}</script>
 </head>
 <body>
 <a href="#main" class="pdx-skip">Skip to main content</a>
@@ -198,6 +199,13 @@ requestAnimationFrame(()=>{ const l=document.getElementById('loading'); l.style.
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');} }),{threshold:.25});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script src="/paradox-business.js"></script>
+<script src="/paradox-analytics.js"></script>
+<script src="/paradox-booking.js"></script>
+<script src="/paradox-quote.js"></script>
+<script src="/paradox-map.js"></script>
 <script src="/paradox-badge.js"></script>
+
+<div style="text-align:center;padding:18px 16px;font:400 14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><a href="tel:+917206242521" style="color:inherit;text-decoration:underline">Call us on +917206242521</a></div>
 </body>
 </html>
