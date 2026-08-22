@@ -39,67 +39,7 @@ function apiKey() {
   return m[1].trim().replace(/^["']|["']$/g, '')
 }
 
-const INDUSTRY = {
-  dental: 'dental clinic', dermatology: 'skin clinic', eye: 'optometrist eye clinic',
-  physiotherapy: 'physiotherapy clinic', beauty: 'beauty salon', food: 'restaurant',
-  professional: 'modern office', retail: 'retail store', multipage: 'dental clinic',
-  animated: 'luxury brand',
-}
-
-const QUERY = {
-  'before-after': 'perfect white teeth smile close up dental',
-  'luxury-smile': 'woman confident smile portrait studio',
-  'private-suite': 'luxury private treatment room interior',
-  'our-clinic': 'modern medical clinic reception interior',
-  'our-cozy-clinic': 'cosy clinic waiting room warm',
-  'modern-clinic-photo': 'modern dental clinic interior bright',
-  'bright-modern-clinic': 'bright modern clinic interior white',
-  'aster-dental': 'modern dental clinic interior',
-  'google-map': 'city street aerial view map',
-  article: 'health blog desk notebook writing',
-  editorial: 'fashion editorial studio portrait',
-  craftsmanship: 'artisan hands jewellery workshop',
-  dr: 'doctor portrait white coat professional',
-  'dr-a': 'female doctor portrait professional',
-  'dr-k': 'male doctor portrait professional',
-  'dr-s': 'dentist portrait professional',
-  pt: 'physiotherapist treating patient',
-  stylist: 'hair stylist portrait salon',
-  coach: 'fitness coach portrait gym',
-  ca: 'accountant portrait office',
-  adv: 'lawyer portrait office professional',
-  'the-chef': 'chef portrait professional kitchen',
-  'salon-interior': 'beauty salon interior modern',
-  'spa-sanctuary': 'spa treatment room calm candles',
-  'yoga-studio': 'yoga studio interior natural light',
-  'glow-studio': 'facial skincare treatment studio',
-  'bridal-glam': 'bridal makeup glamour portrait',
-  bridal: 'bridal makeup portrait elegant',
-  hair: 'hairdresser styling hair salon',
-  makeup: 'makeup artist applying cosmetics',
-  colour: 'hair colouring salon',
-  glam: 'glamour makeup studio portrait',
-  nails: 'manicure nail salon hands',
-  lashes: 'eyelash extension treatment',
-  relax: 'massage relaxation spa',
-  therapy: 'massage therapy hands treatment',
-  lounge: 'hotel lounge interior comfortable',
-  garden: 'zen garden greenery calm',
-  party: 'party celebration glamour',
-  amuse: 'gourmet appetiser fine dining',
-  main: 'gourmet main course fine dining',
-  dessert: 'elegant plated dessert restaurant',
-  solitaire: 'diamond solitaire ring close up',
-  necklace: 'gold necklace jewellery close up',
-  earrings: 'diamond earrings jewellery',
-  frames: 'eyeglasses frames optician display',
-  blank: 'dark luxury abstract texture background',
-  brand: 'elegant brand product still life dark',
-  ambiance: 'restaurant interior warm ambient lighting evening',
-  bed: 'clinic treatment bed room',
-  bedroom: 'hotel bedroom interior elegant',
-  advisory: 'business meeting advisory consultation office',
-}
+const { INDUSTRY, queryFor } = require('./image-queries')
 
 function walkHtml(d) {
   let o = []
@@ -129,10 +69,9 @@ for (const [svg, pageSet] of usage) {
   const [, w, h, label] = m
   const firstPage = [...pageSet][0]
   const folder = firstPage.includes('/') ? firstPage.split('/')[0] : 'misc'
-  const industry = INDUSTRY[folder] || 'modern business'
   items.push({
     svg, w: +w, h: +h, label, folder,
-    query: QUERY[label] || (industry + ' ' + label.replace(/-/g, ' ')),
+    query: queryFor(folder, label).query, source: queryFor(folder, label).source,
   })
 }
 items.sort((a, b) => a.folder.localeCompare(b.folder) || a.label.localeCompare(b.label))
@@ -156,9 +95,15 @@ if (DRY) {
   console.log('by folder          : ' + JSON.stringify(byFolder))
   if (ONLY) console.log('selected "' + ONLY + '"    : ' + selected.length)
   console.log('')
-  selected.slice(0, 40).forEach((i) =>
-    console.log('  ' + (i.w + 'x' + i.h).padEnd(10) + i.label.padEnd(24) + '-> "' + i.query + '"'))
-  if (selected.length > 40) console.log('  ... +' + (selected.length - 40) + ' more')
+  const fb = selected.filter((i) => i.source === 'FALLBACK')
+  console.log('industry-scoped : ' + selected.filter((i) => i.source === 'industry').length)
+  console.log('shared          : ' + selected.filter((i) => i.source === 'shared').length)
+  console.log('FALLBACK        : ' + fb.length + (fb.length ? '   <-- review these, mismatches hide here' : ''))
+  if (fb.length) fb.forEach((i) => console.log('    ' + i.folder.padEnd(14) + i.label.padEnd(22) + '-> "' + i.query + '"'))
+  console.log('')
+  selected.slice(0, 30).forEach((i) =>
+    console.log('  ' + i.folder.padEnd(14) + i.label.padEnd(22) + '-> "' + i.query + '"'))
+  if (selected.length > 30) console.log('  ... +' + (selected.length - 30) + ' more')
   process.exit(0)
 }
 
@@ -235,7 +180,7 @@ async function search(query, wantLandscape) {
           .resize(it.w, it.h, { fit: 'cover', position: 'attention' })
           .webp({ quality: 78 })
           .toFile(outPath)
-        credits.push(outName.padEnd(56) + cand.photographer + '   ' + cand.link)
+        credits.push([outName, it.folder, it.label, it.query, cand.photographer, cand.link].join('\t'))
         ok = true
         break
       } catch (e) { /* next candidate */ }
