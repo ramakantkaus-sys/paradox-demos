@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA — Modern Indian Kitchen</title>
 <meta name="description" content="NOVA is a modern Indian kitchen — an immersive dining experience in Mumbai. Scroll to step inside.">
-<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{--gold:#c9a24b}
@@ -22,7 +22,7 @@
       linear-gradient(180deg,#141013 0%,#0b0b0d 100%);
     will-change:transform,filter}
   .bgimg::after{content:"";position:absolute;inset:0;
-    background:url("https://placehold.co/1600x900/1a1512/c9a24b?text=+") center/cover;opacity:.25;mix-blend-mode:overlay}
+    background:url("/assets/ph/1600x900-1a1512-c9a24b-blank.svg") center/cover;opacity:.25;mix-blend-mode:overlay}
   .heroText{position:relative;text-align:center;z-index:2;will-change:transform,opacity;padding:0 20px}
   .heroText .k{letter-spacing:.5em;font-size:12px;color:var(--gold);text-transform:uppercase}
   .heroText h1{font-size:clamp(3rem,11vw,9rem);line-height:.95;font-weight:700}
@@ -51,8 +51,13 @@
   .marq .t{animation:scroll 22s linear infinite}
   @keyframes scroll{to{transform:translateX(-50%)}}
 </style>
+    <link rel="canonical" href="https://demos.theparadox.online/animated/restaurant_immersive/index.html">
+    <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<a href="#main" class="pdx-skip">Skip to main content</a>
+<main id="main">
+
 <div id="bar"></div>
 
 <!-- IMMERSIVE HERO: scroll to "step inside" -->
@@ -87,16 +92,16 @@
 <section class="max-w-6xl mx-auto px-6 py-28">
   <div class="text-center mb-16 rv"><h2 class="serif" style="font-size:clamp(2rem,5vw,3rem)">Signature plates</h2><div class="line"></div></div>
   <div class="grid md:grid-cols-3 gap-6">
-    <div class="card rv d1"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Amuse" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Smoked Tomato Amuse</h3><p class="text-sm text-stone-400 font-light">Basil air, aged balsamic pearls.</p></div></div>
-    <div class="card rv d2"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Main" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Coastal Lobster Curry</h3><p class="text-sm text-stone-400 font-light">Coconut, curry leaf, heirloom rice.</p></div></div>
-    <div class="card rv d3"><img src="https://placehold.co/500x360/1a1512/c9a24b?text=Dessert" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Gold Leaf Kulfi</h3><p class="text-sm text-stone-400 font-light">Saffron, pistachio, 24k gold.</p></div></div>
+    <div class="card rv d1"><img src="/assets/ph/500x360-1a1512-c9a24b-amuse.svg" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Smoked Tomato Amuse</h3><p class="text-sm text-stone-400 font-light">Basil air, aged balsamic pearls.</p></div></div>
+    <div class="card rv d2"><img src="/assets/ph/500x360-1a1512-c9a24b-main.svg" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Coastal Lobster Curry</h3><p class="text-sm text-stone-400 font-light">Coconut, curry leaf, heirloom rice.</p></div></div>
+    <div class="card rv d3"><img src="/assets/ph/500x360-1a1512-c9a24b-dessert.svg" alt=""><div class="p-6"><h3 class="serif gold text-2xl mb-1">Gold Leaf Kulfi</h3><p class="text-sm text-stone-400 font-light">Saffron, pistachio, 24k gold.</p></div></div>
   </div>
 </section>
 
 <!-- THE CHEF (parallax split) -->
 <section class="max-w-6xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-16 items-center">
   <div class="rv" style="overflow:hidden;border-radius:16px">
-    <img class="plx" data-speed="0.12" src="https://placehold.co/620x720/1a1512/c9a24b?text=The+Chef" alt="" style="width:100%;border-radius:16px">
+    <img class="plx" data-speed="0.12" src="/assets/ph/620x720-1a1512-c9a24b-the-chef.svg" alt="" style="width:100%;border-radius:16px">
   </div>
   <div class="rv d1">
     <div class="k gold" style="letter-spacing:.4em;font-size:12px;text-transform:uppercase">The Chef</div>
@@ -121,6 +126,8 @@
   <a href="#" class="btn" onclick="alert('Demo — this opens your live booking / WhatsApp.');return false;">Request Reservation</a></div>
 </section>
 
+
+</main>
 <footer class="text-center py-10 border-t border-stone-900 text-stone-500 text-sm">
   NOVA · Modern Indian Kitchen · Mumbai &nbsp;·&nbsp; Built by Paradox Studio
 </footer>
@@ -165,5 +172,6 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 </script>
+<script src="/paradox-badge.js"></script>
 </body>
 </html>

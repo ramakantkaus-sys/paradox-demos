@@ -44,8 +44,11 @@
   footer{position:relative;z-index:2;text-align:center;padding:40px;color:#5a5648;font-size:13px;
     background:linear-gradient(180deg,transparent,#050506 40%)}
 </style>
+    <link rel="canonical" href="https://demos.theparadox.online/animated/luxe_3d/index.html">
+    <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<a href="#main" class="pdx-skip">Skip to main content</a>
 <div id="loading">Rendering experience…</div>
 <div id="bar"></div>
 <canvas id="c"></canvas>
@@ -54,6 +57,8 @@
   <div class="logo">OBSIDIAN</div>
   <div class="links"><a href="#collection">Collection</a><a href="#craft">Craft</a><a href="#visit">Visit</a></div>
 </nav>
+<main id="main">
+
 
 <div class="content">
   <section class="hero">
@@ -92,7 +97,9 @@
       <a class="btn" href="#" onclick="alert('Demo — opens booking / WhatsApp on the live site.');return false;">Request Appointment</a>
     </div>
   </section>
-  <footer>OBSIDIAN · Bespoke Fine Jewellery · Real-time WebGL &nbsp;·&nbsp; Built by Paradox Studio</footer>
+  
+</main>
+<footer>OBSIDIAN · Bespoke Fine Jewellery · Real-time WebGL &nbsp;·&nbsp; Built by Paradox Studio</footer>
 </div>
 
 <script>window.ParadoxChat={name:"OBSIDIAN",color:"#d8b567",phone:"+917206242521",whatsapp:"917206242521",services:["Bespoke Design","Diamonds","Bridal","Private Viewing"]};</script>
@@ -191,5 +198,6 @@ requestAnimationFrame(()=>{ const l=document.getElementById('loading'); l.style.
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');} }),{threshold:.25});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script src="/paradox-badge.js"></script>
 </body>
 </html>

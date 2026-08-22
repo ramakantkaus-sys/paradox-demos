@@ -1,0 +1,28 @@
+{
+    "name":  "paradox-demos",
+    "version":  "1.0.0",
+    "description":  "Live demo sites for The Paradox website builds. Run npm run css after any HTML change.",
+    "main":  "chatbot.js",
+    "scripts":  {
+                    "css":  "tailwindcss -i src/input.css -o assets/tailwind.css --minify",
+                    "css:watch":  "tailwindcss -i src/input.css -o assets/tailwind.css --watch",
+                    "serve":  "http-server -p 8099 -c-1"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/ramakantkaus-sys/paradox-demos.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "bugs":  {
+                 "url":  "https://github.com/ramakantkaus-sys/paradox-demos/issues"
+             },
+    "homepage":  "https://github.com/ramakantkaus-sys/paradox-demos#readme",
+    "devDependencies":  {
+                            "tailwindcss":  "^3.4.17"
+                        }
+}

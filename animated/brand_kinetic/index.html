@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURUM — Fine Jewellery</title>
 <meta name="description" content="AURUM — handcrafted fine jewellery. A kinetic, animated brand experience.">
-<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{--gold:#cba85b;--cream:#f3ecdf}
@@ -49,8 +49,13 @@
   .btn:hover{background:var(--gold);color:#0a0a0a}
   .plx{will-change:transform}
 </style>
+    <link rel="canonical" href="https://demos.theparadox.online/animated/brand_kinetic/index.html">
+    <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<a href="#main" class="pdx-skip">Skip to main content</a>
+<main id="main">
+
 <div id="bar"></div>
 <div id="glow"></div>
 
@@ -71,10 +76,10 @@
   <div class="pinwrap">
     <div class="track" id="track">
       <div class="panel"><div class="k gold" style="letter-spacing:.4em;font-size:11px;text-transform:uppercase">The Collection</div><h2 class="big" style="margin-top:8px">Timeless<br>by design.</h2><p class="mt-4" style="color:#8f897e;max-width:280px;font-weight:300">Scroll to explore the signature line — each piece certified, hallmarked and one of a kind.</p></div>
-      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Bridal')"></div><h3 class="dis">The Bridal Set</h3><p>22k gold, uncut diamonds.</p></div>
-      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Solitaire')"></div><h3 class="dis">Solitaire Ring</h3><p>IGI-certified, brilliant cut.</p></div>
-      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Necklace')"></div><h3 class="dis">Aurora Necklace</h3><p>Hand-set emeralds &amp; pearl.</p></div>
-      <div class="panel"><div class="img" style="background-image:url('https://placehold.co/700x900/141210/cba85b?text=Earrings')"></div><h3 class="dis">Heritage Jhumkas</h3><p>Temple craft, modern soul.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('/assets/ph/700x900-141210-cba85b-bridal.svg')"></div><h3 class="dis">The Bridal Set</h3><p>22k gold, uncut diamonds.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('/assets/ph/700x900-141210-cba85b-solitaire.svg')"></div><h3 class="dis">Solitaire Ring</h3><p>IGI-certified, brilliant cut.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('/assets/ph/700x900-141210-cba85b-necklace.svg')"></div><h3 class="dis">Aurora Necklace</h3><p>Hand-set emeralds &amp; pearl.</p></div>
+      <div class="panel"><div class="img" style="background-image:url('/assets/ph/700x900-141210-cba85b-earrings.svg')"></div><h3 class="dis">Heritage Jhumkas</h3><p>Temple craft, modern soul.</p></div>
     </div>
   </div>
 </section>
@@ -92,7 +97,7 @@
     <p style="color:#8f897e;font-weight:300">From wax to setting, every AURUM piece passes through the hands of master craftsmen — and forty checkpoints — before it reaches you.</p>
   </div>
   <div class="rv" style="overflow:hidden;border-radius:18px">
-    <img class="plx" data-speed="0.1" src="https://placehold.co/620x760/141210/cba85b?text=Craftsmanship" style="width:100%;border-radius:18px">
+    <img alt="Craftsmanship" class="plx" data-speed="0.1" src="/assets/ph/620x760-141210-cba85b-craftsmanship.svg" style="width:100%;border-radius:18px">
   </div>
 </section>
 
@@ -101,6 +106,8 @@
   <div class="rv" style="margin-top:28px"><a class="btn" href="#" onclick="alert('Demo — opens your booking / WhatsApp on the live site.');return false;">Request Appointment</a></div>
 </section>
 
+
+</main>
 <footer class="text-center py-10 border-t border-neutral-900 text-neutral-500 text-sm">
   AURUM · Fine Jewellery · India &nbsp;·&nbsp; Built by Paradox Studio
 </footer>
@@ -128,5 +135,6 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true}); o
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script src="/paradox-badge.js"></script>
 </body>
 </html>

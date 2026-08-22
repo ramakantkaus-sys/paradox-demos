@@ -25,8 +25,13 @@
   .cue .m{display:inline-block;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(7px)}}
   .track{position:relative;z-index:5;height:760vh}
 </style>
+    <link rel="canonical" href="https://demos.theparadox.online/animated/nexus_story/index.html">
+    <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<a href="#main" class="pdx-skip">Skip to main content</a>
+<main id="main">
+
 <div id="pre">Aligning the network…</div>
 <div id="bar"></div>
 <canvas id="c"></canvas>
@@ -125,5 +130,8 @@ function animate(){
 animate();
 requestAnimationFrame(()=>{const p=document.getElementById('pre');setTimeout(()=>{p.style.opacity=0;setTimeout(()=>p.remove(),1200);},1300);});
 </script>
+<script src="/paradox-badge.js"></script>
+
+</main>
 </body>
 </html>

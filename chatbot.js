@@ -18,9 +18,17 @@
   // Paste your deployed proxy URL here ONCE to switch every demo to real AI.
   // The API key lives on the proxy, never in this file. Leave "" for the
   // built-in rule-based assistant.
-  // Local testing → the Flask proxy on localhost. For hosted/client sites, swap
-  // this for your deployed Cloudflare Worker URL. Empty string = rule-based only.
-  var GROQ_ENDPOINT = window.PARADOX_GROQ_ENDPOINT || cfg.groqEndpoint || "http://localhost:8000/chat";
+  // Localhost is used ONLY when the page is actually served from localhost.
+  // Hardcoding it as the default shipped a broken production call: an http:// request
+  // from an https:// page (blocked as mixed content) aimed at the *visitor's* own
+  // machine. It fails on every message and silently falls back to rule-based.
+  //
+  // For a hosted site, set window.PARADOX_GROQ_ENDPOINT or cfg.groqEndpoint to a
+  // deployed proxy URL. Empty string = rule-based assistant only, which still answers
+  // from the per-page ParadoxChat services / pricing / hours config.
+  var IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var GROQ_ENDPOINT = window.PARADOX_GROQ_ENDPOINT || cfg.groqEndpoint ||
+                      (IS_LOCAL ? "http://localhost:8000/chat" : "");
 
   // ---- styles ----
   var css = `
